@@ -1,0 +1,33 @@
+ai:
+  agent:
+    config:
+      tables:
+        testAgent03:
+          app-name: testAgent03
+          agent:
+            agent-id: 100003
+            agent-name: 单一智能体
+            agent-desc: 单一智能体
+          module:
+            ai-api:
+              base-url: https://dashscope.aliyuncs.com
+              api-key: sk-b27275a5d0354738b55cfaa1155b4eb5
+              completions-path: /compatible-mode/v1/chat/completions
+              embeddings-path: /compatible-mode/v1/embeddings
+            chat-model:
+              model: qwen-vl-plus
+              tool-mcp-list:
+                - sse:
+                    name: baidu-search
+                    base-uri: http://appbuilder.baidu.com/v2/ai_search/mcp/
+                    sse-endpoint: sse?api_key=bce-v3/ALTAK-LaMnvujSPjUx8jgUrMJ2a/00c44a8f16d6d192106b27634608b1b95d9c1bee
+                    request-timeout: 50000
+                - local:
+                    name: myToolCallbackProvider
+            agents:
+              - name: onlyAgent
+                description: 多模态智能体
+                instruction: |
+                  你是一个多模态助手，可以识别和分析图片内容。
+            runner:
+              agent-name: onlyAgent

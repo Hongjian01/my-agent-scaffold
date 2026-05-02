@@ -1,0 +1,36 @@
+ai:
+  agent:
+    config:
+      tables:
+        testAgent:
+          app-name: eBookAgent
+          agent:
+            agent-id: 100002
+            agent-name: 麦当劳智能体
+            agent-desc: 麦当劳智能体
+          module:
+            ai-api:
+              base-url: https://api.deepseek.com
+              api-key: sk-f2582c1cc4eb430d85dda20e90905ba8
+              completions-path: /v1/chat/completions
+              embeddings-path: /v1/embeddings
+            chat-model:
+              model: deepseek-chat
+              tool-mcp-list:
+                - sse:
+                    name: mcdownload-search
+                    base-uri: https://mcp.mcd.cn/
+                    sse-endpoint: sse?api_key=mOZRJUPFYD8PxJWZDCruxVf5shdFVxho
+                    request-timeout: 5000
+            agents:
+              - name: OrderAssistantAgent
+                description: order hamburger.
+                instruction: |
+                  You are a MC assistant.
+                output-key: generated_code
+            agent-workflows:
+              - type: sequential
+                name: OrderPipelineAgent
+                description: order delicious food for clients.
+                sub-agents:
+                  - OrderAssistantAgent

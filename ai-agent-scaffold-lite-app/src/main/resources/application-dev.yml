@@ -14,6 +14,11 @@ thread:
 
 # 数据库配置；启动时配置数据库资源信息
 spring:
+  config:
+    import:
+      - classpath:agent/test-agent.yml
+      - classpath:agent/only-one-agent.yml
+      - classpath:agent/parallel_research_app.yml
   datasource:
     username: root
     password: 123456
